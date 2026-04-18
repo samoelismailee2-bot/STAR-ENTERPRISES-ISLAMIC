@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarakahTech | Global AI Islamic Platform</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #065f46; /* Emerald Green */
+            --secondary-color: #d97706; /* Gold */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --accent-soft: #ecfdf5;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-heading: 'Georgia', serif;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        /* RTL Font Support */
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+        .rtl {
+            direction: rtl;
+            font-family: 'Amiri', 'Noto Nastaliq Urdu', serif !important;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #047857;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+
+        .badge {
+            background: var(--secondary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(6, 95, 70, 0.9), rgba(6, 95, 70, 0.8)), url('https://picsum.photos/seed/islamicpattern/1200/600') no-repeat center center/cover;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* --- DYNAMIC STATUS BAR --- */
+        .status-bar {
+            background: var(--text-main);
+            color: white;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid { grid-template-columns: 1fr; }
+        }
+
+        /* --- BLOG FEED --- */
+        .feed-filters {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .blog-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 25px;
+            transition: transform 0.3s;
+            border-left: 6px solid transparent; /* Wider for color theme */
+            opacity: 0;
+            animation: fadeIn 0.8s forwards;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-image {
+            height: 200px;
+            width: 100%;
+            background-color: #e2e8f0;
+            position: relative;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lang-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .card-excerpt {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* --- ISLAMIC COLOR THEMES --- */
+        /* Theme 1: Classic Islamic (Green/Gold) */
+        .theme-classic { border-left-color: #065f46; }
+        .theme-classic .card-title { color: #064e3b; }
+
+        /* Theme 2: Desert Sand (Earth tones - Modesty) */
+        .theme-desert { border-left-color: #b45309; }
+        .theme-desert .card-title { color: #78350f; }
+
+        /* Theme 3: Ottoman Blue (Spirituality/History) */
+        .theme-ottoman { border-left-color: #1e40af; }
+        .theme-ottoman .card-title { color: #1e3a8a; }
+
+        /* Theme 4: Andalusian Red/Maroon (Heritage) */
+        .theme-andalusian { border-left-color: #991b1b; }
+        .theme-andalusian .card-title { color: #7f1d1d; }
+
+        /* Theme 5: Modern White/Grey (Cleanliness/Purity) */
+        .theme-modern { border-left-color: #64748b; }
+        .theme-modern .card-title { color: #334155; }
+
+        /* --- SIDEBAR --- */
+        .sidebar-widget {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 25px;
+        }
+
+        .widget-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-soft);
+            padding-bottom: 10px;
+        }
+
+        .prayer-time {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: var(--bg-color);
+            border-radius: 6px;
+        }
+
+        .prayer-name { font-weight: bold; }
+        .prayer-hour { color: var(--primary-color); }
+
+        .ai-status-list li {
+            list-style: none;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .check-icon { color: #22c55e; }
+
+        /* --- ADMIN MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .admin-panel {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
+        }
+
+        .admin-header {
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-content {
+            padding: 30px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .admin-content { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .console-log {
+            background: #0f172a;
+            color: #22c55e;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            border-radius: 6px;
+            height: 200px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background: var(--card-bg);
+            padding: 60px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        .contact-info-item {
+            margin-bottom: 20px;
+        }
+
+        .contact-info-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* Google Form Styling Simulation */
+        .google-form-sim {
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 24px;
+            background: #fff;
+        }
+
+        .gf-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #202124;
+        }
+
+        .gf-desc {
+            color: #5f6368;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+        }
+
+        .gf-question {
+            margin-bottom: 20px;
+        }
+
+        .gf-label {
+            font-size: 0.9rem;
+            color: #202124;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .gf-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            transition: box-shadow 0.2s;
+        }
+
+        .gf-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(6, 95, 70, 0.2);
+        }
+
+        .gf-submit {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-credit {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-left: 5px solid var(--secondary-color);
+            padding: 15px 25px;
+            box-shadow: var(--shadow-lg);
+            border-radius: 4px;
+            transform: translateY(100px);
+            transition: transform 0.3s ease-out;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <span class="status-dot"></span>
+        <span id="system-status">System Active: AI Pipeline Running | Next Update in: <strong id="countdown">05:00:00</strong></span>
+    </div>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                Barakh<span>Tech</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#blog">Knowledge</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><button onclick="toggleAdmin()" class="btn btn-outline" style="padding: 5px 15px;">Admin Panel</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Global Islamic Wisdom</h1>
+            <p>Connecting the Ummah through AI. Authentic knowledge updated automatically every 5 hours in 5 languages.</p>
+            <button onclick="scrollToFeed()" class="btn btn-primary">Read Latest Reflections</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container main-grid" id="blog">
+        
+        <!-- Left Column: Content Feed -->
+        <section class="content-feed">
+            <div class="feed-filters">
+                <button class="filter-btn active" onclick="filterPosts('all', this)">All Updates</button>
+                <button class="filter-btn" onclick="filterPosts('aqeedah', this)">Aqeedah (Creed)</button>
+                <button class="filter-btn" onclick="filterPosts('fiqh', this)">Fiqh (Jurisprudence)</button>
+                <button class="filter-btn" onclick="filterPosts('seerah', this)">Seerah (Biography)</button>
+                <button class="filter-btn" onclick="filterPosts('mental', this)">Mental Health</button>
+            </div>
+
+            <div id="posts-container">
+                <!-- Initial Manual Post -->
+                <article class="blog-card theme-classic">
+                    <div class="card-image">
+                        <span class="lang-badge">EN</span>
+                        <img src="https://picsum.photos/seed/makkah/800/400" alt="Makkah">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="badge">Seerah</span>
+                            <span>•</span>
+                            <span>Just Now</span>
+                            <span>•</span>
+                            <span>AI Generated</span>
+                        </div>
+                        <h2 class="card-title">Lessons of Patience (Sabr) from the Treaty of Hudaybiyyah</h2>
+                        <p class="card-excerpt">The Prophet Muhammad (PBUH) showed incredible foresight and patience during the Treaty of Hudaybiyyah. Despite the apparent setbacks, the treaty became a strategic victory for Islam...</p>
+                        <a href="#" class="btn btn-outline">Read Full Reflection</a>
+                    </div>
+                </article>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    <em>Waiting for next Cron Job trigger (Every 5 hours)...</em>
+                </p>
+            </div>
+        </section>
+
+        <!-- Right Column: Sidebar -->
+        <aside class="sidebar">
+            <!-- About Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">About BarakhTech</h3>
+                <p style="font-size: 0.9rem; color: var(--text-light);">
+                    We provide a roadmap for beginners through the Five Pillars of Islam. Our content focuses on Aqeedah, Fiqh, and Mental Health through the lens of faith.
+                </p>
+            </div>
+
+            <!-- Prayer Times Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Prayer Times (Auto)</h3>
+                <div id="prayer-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- AI Status Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Pipeline Status</h3>
+                <ul class="ai-status-list">
+                    <li><span class="check-icon">✓</span> OpenAI (GPT-4o) Connected</li>
+                    <li><span class="check-icon">✓</span> Multi-Language Module Active</li>
+                    <li><span class="check-icon">✓</span> Theme Palette Generator: ON</li>
+                    <li><span class="check-icon">✓</span> Next Update: Scheduled</li>
+                </ul>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px; font-family: var(--font-heading);">Contact & Contributions</h2>
+            
+            <div class="contact-grid">
+                <!-- Contact Details -->
+                <div class="contact-details">
+                    <h3 style="margin-bottom: 20px;">Get in Touch</h3>
+                    <p style="margin-bottom: 30px; color: var(--text-light);">
+                        Have a question about Fiqh? Want to contribute a guest post via our network? Reach out to the admin team.
+                    </p>
+                    
+                    <div class="contact-info-item">
+                        <h4>📍 Location</h4>
+                        <p>Dunes of Knowledge HQ<br>123 Islamic Center Blvd</p>
+                    </div>
+                    <div class="contact-info-item">
+                        <h4>📧 Email</h4>
+                        <p>admin@barakahtech.com</p>
+                    </div>
+                    <div class="contact-info-item">
+                        <h4>📞 Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+
+                <!-- Google Form Simulation -->
+                <div class="google-form-sim">
+                    <h3 class="gf-title">Guest Post / Contact Form</h3>
+                    <p class="gf-desc">We love hearing from our community. Please fill out this form and our AI will route it to the correct department.</p>
+                    
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="gf-question">
+                            <label class="gf-label">Name</label>
+                            <input type="text" class="gf-input" placeholder="Your full name" required>
+                        </div>
+                        
+                        <div class="gf-question">
+                            <label class="gf-label">Email Address</label>
+                            <input type="email" class="gf-input" placeholder="name@example.com" required>
+                        </div>
+                        
+                        <div class="gf-question">
+                            <label class="gf-label">Topic</label>
+                            <select class="gf-input">
+                                <option>General Inquiry</option>
+                                <option>Guest Post Submission</option>
+                                <option>Report an Issue</option>
+                                <option>Prayer Request</option>
+                            </select>
+                        </div>
+
+                        <div class="gf-question">
+                            <label class="gf-label">Message</label>
+                            <textarea class="gf-input" rows="4" placeholder="Type your message here..."></textarea>
+                        </div>
+
+                        <div style="margin-top: 20px;">
+                            <button type="submit" class="gf-submit">Submit Form</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>BarakhTech</h3>
+            <p>Innovation with Intention (Niyyah)</p>
+            <div class="footer-credit">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> BarakhTech Blog. All rights reserved.</p>
+                <p>developed by STAR ENTERPRISES</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h3>System Administration</h3>
+                <button onclick="toggleAdmin()" style="background:none; border:none; color:white; cursor:pointer; font-size:1.2rem;">&times;</button>
+            </div>
+            <div class="admin-content">
+                <!-- Settings -->
+                <div>
+                    <h4>AI Configuration</h4>
+                    <p style="font-size:0.8rem; color:#64748b; margin-bottom:15px;">Manage the automated content pipeline.</p>
+                    
+                    <div class="form-group">
+                        <label>Batch Size (Posts per Update)</label>
+                        <input type="number" class="form-control" value="5" readonly style="background:#f1f5f9;">
+                    </div>
+                    <div class="form-group">
+                        <label>Update Frequency (Hours)</label>
+                        <input type="number" class="form-control" value="5" readonly style="background:#f1f5f9;">
+                    </div>
+                    <div class="form-group">
+                        <label>System Prompt Context</label>
+                        <textarea class="form-control" rows="4">Act as an Islamic scholar. Write reflections in [Random Language]. Use Islamic Color Palette Generator.</textarea>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%" onclick="triggerManualUpdate()">Force Batch Update Now</button>
+                </div>
+
+                <!-- Console -->
+                <div>
+                    <h4>Backend Logs (Cron Job)</h4>
+                    <div class="console-log" id="console-log">
+                        > System initialized...<br>
+                        > Multi-Language Pack Loaded: EN, AR, UR, ES, FR<br>
+                        > Color Palettes: 5 Unique Themes Loaded<br>
+                        > Schedule set: Every 300 mins<br>
+                        > Waiting for trigger...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <h4 style="margin-bottom:5px;">Update Successful</h4>
+        <p style="font-size:0.9rem;">5 new posts generated in various languages.</p>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- CONFIGURATION ---
+        const updateIntervalMinutes = 300; // 5 hours
+        const batchSize = 5; // Posts per update
+        
+        // Islamic Stance Color Themes
+        const themes = ['theme-classic', 'theme-desert', 'theme-ottoman', 'theme-andalusian', 'theme-modern'];
+        const categories = ['aqeedah', 'fiqh', 'seerah', 'mental'];
+        
+        // Multilingual Data (Simulated AI Content)
+        const multiLangData = {
+            en: {
+                titles: ["The Importance of Niyyah", "Sabr in Hard Times", "Tawhid: The Core of Faith", "Daily Fiqh Tips", "Mental Health in Islam"],
+                excerpts: ["Understanding the intention behind every action brings barakah...", "Patience is the key to unlocking Jannah...", "There is no god but Allah...", "How to perform Wudu correctly...", "Faith is a cure for the anxious heart..."]
+            },
+            ar: {
+                titles: ["أهمية النية", "الصبر في الشدائد", "التوحيد أساس الإيمان", "نصائح فقهية يومية", "الصحة النفسية في الإسلام"],
+                excerpts: ["فهم النية وراء كل عمل ي brings بركة...", "الصبر هو مفتاح الجنة...", "لا إله إلا الله...", "كيفية الوضوء الصحيح...", "الإيمان دواء للقلب القلق..."]
+            },
+            ur: {
+                titles: ["نیت کی اہمیت", "مشکل میں صبر", "توحید ایمان کا مرکز", "روزانہ فقہ کے طریقے", "اسلام میں دماغی صحت"],
+                excerpts: ["ہر کام کی نیت سمجھنا برکت لاتا ہے...", "صبر جنت کی چابی ہے...", "اللہ کے سوا کوئی معبود نہیں...", "وضو کا صحیح طریقہ...", "ایمان پریشان دل کا علاج ہے..."]
+            },
+            es: {
+                titles: ["La Importancia de la Niyyah", "Paciencia en Tiempos Difíciles", "Tawhid: El Núcleo de la Fe", "Consejos Diarios de Fiqh", "Salud Mental en el Islam"],
+                excerpts: ["Entender la intención detrás de cada acción trae barakah...", "La paciencia es la clave para abrir las puertas del Paraíso...", "No hay más dios que Alá...", "Cómo realizar el Wudu correctamente...", "La fe es una cura para el corazón ansioso..."]
+            },
+            fr: {
+                titles: ["L'Importance de la Niyyah", "La Patience dans les Moments Difficiles", "Tawhid: Le Cœur de la Foi", "Conseils Quotidiens de Fiqh", "La Santé Mentale en Islam"],
+                excerpts: ["Comprendre l'intention derrière chaque action apporte barakah...", "La patience est la clé pour ouvrir les portes du Paradis...", "Il n'y a de divinité qu'Allah...", "Comment effectuer correctement les ablutions...", "La foi est un remède pour le cœur anxieux..."]
+            }
+        };
+
+        // --- PRAYER TIMES LOGIC ---
+        function getPrayerTimes() {
+            const times = [
+                { name: 'Fajr', time: '05:12 AM' },
+                { name: 'Dhuhr', time: '12:30 PM' },
+                { name: 'Asr', time: '03:45 PM' },
+                { name: 'Maghrib', time: '06:28 PM' },
+                { name: 'Isha', time: '08:00 PM' }
+            ];
+            const container = document.getElementById('prayer-list');
+            container.innerHTML = times.map(t => `
+                <div class="prayer-time">
+                    <span class="prayer-name">${t.name}</span>
+                    <span class="prayer-hour">${t.time}</span>
+                </div>
+            `).join('');
+        }
+
+        // --- COUNTDOWN TIMER ---
+        let timeLeft = updateIntervalMinutes * 60; // seconds
+        const countdownElem = document.getElementById('countdown');
+
+        function updateTimer() {
+            timeLeft--;
+            if (timeLeft <= 0) {
+                // Trigger Batch Update
+                generateBatchPosts();
+                timeLeft = updateIntervalMinutes * 60; // Reset
+            }
+
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+
+            countdownElem.innerText = `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+        }
+
+        // --- CONTENT GENERATION ENGINE ---
+        function getRandomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function generateBatchPosts() {
+            logToConsole(`Batch Triggered. Generating ${batchSize} posts...`);
+            
+            for (let i = 0; i < batchSize; i++) {
+                setTimeout(() => {
+                    generateSinglePost(i + 1);
+                }, i * 800); // Stagger the generation slightly for visual effect
+            }
+        }
+
+        function generateSinglePost(batchIndex) {
+            // 1. Select Random Language
+            const langKeys = Object.keys(multiLangData);
+            const selectedLang = getRandomItem(langKeys);
+            const langData = multiLangData[selectedLang];
+
+            // 2. Select Random Content
+            const title = getRandomItem(langData.titles);
+            const excerpt = getRandomItem(langData.excerpts);
+            const category = getRandomItem(categories);
+            const theme = getRandomItem(themes);
+
+            // 3. Determine RTL/LTR
+            const isRTL = (selectedLang === 'ar' || selectedLang === 'ur');
+            const rtlClass = isRTL ? 'rtl' : '';
+
+            // 4. Create HTML
+            const article = document.createElement('article');
+            article.className = `blog-card ${theme} ${rtlClass}`;
+            
+            // Image seed based on random string to get variety
+            const imgSeed = Math.random().toString(36).substring(7);
+
+            article.innerHTML = `
+                <div class="card-image">
+                    <span class="lang-badge">${selectedLang.toUpperCase()}</span>
+                    <img src="https://picsum.photos/seed/${imgSeed}/800/400" alt="AI Generated Image">
+                </div>
+                <div class="card-content">
+                    <div class="card-meta">
+                        <span class="badge">${category.charAt(0).toUpperCase() + category.slice(1)}</span>
+                        <span>•</span>
+                        <span>Just Now</span>
+                        <span>•</span>
+                        <span style="color:#22c55e">● AI Auto-Posted</span>
+                    </div>
+                    <h2 class="card-title">${title}</h2>
+                    <p class="card-excerpt">${excerpt}</p>
+                    <a href="#" class="btn btn-outline">${isRTL ? 'اقرأ المزيد' : 'Read Reflection'}</a>
+                </div>
+            `;
+
+            // 5. Insert into DOM
+            const container = document.getElementById('posts-container');
+            container.insertBefore(article, container.firstChild);
+
+            // 6. Log
+            logToConsole(`Post ${batchIndex}/5 Created [${selectedLang.toUpperCase()}] - Theme: ${theme}`);
+            
+            // 7. Show Toast only on the last one
+            if (batchIndex === batchSize) {
+                showToast();
+            }
+        }
+
+        // --- FILTER LOGIC ---
+        function filterPosts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.blog-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- ADMIN FUNCTIONS ---
+        function toggleAdmin() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.toggle('open');
+        }
+
+        function logToConsole(msg) {
+            const consoleDiv = document.getElementById('console-log');
+            const time = new Date().toLocaleTimeString();
+            consoleDiv.innerHTML += `> [${time}] ${msg}<br>`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        function triggerManualUpdate() {
+            logToConsole("Manual Trigger initiated by Admin...");
+            generateBatchPosts();
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Sending...";
+            
+            setTimeout(() => {
+                btn.innerText = "Sent Successfully!";
+                btn.style.background = "#22c55e";
+                e.target.reset();
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = "var(--primary-color)";
+                }, 3000);
+            }, 1500);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        function scrollToFeed() {
+            document.getElementById('blog').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            getPrayerTimes();
+            setInterval(updateTimer, 1000);
+            logToConsole("System Online. Monitoring 5-hour schedule.");
+        };
+
+    </script>
+</body>
+</html>
